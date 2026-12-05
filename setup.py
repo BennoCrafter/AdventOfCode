@@ -7,7 +7,8 @@ setup(
     py_modules=["cli"],             # The Python file (cli.py) containing your CLI code
     install_requires=[
         "click",
-        "python-dotenv"
+        "python-dotenv",
+        "browser-cookie3"
     ],
     entry_points={
         "console_scripts": [

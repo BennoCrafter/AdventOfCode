@@ -1,3 +1,4 @@
 requests
 click
 python-dotenv
+browser-cookie3

@@ -8,6 +8,7 @@ from automation.utils.date_utils import get_current_year, get_current_day, is_ad
 from automation.run_puzzle_part import run_puzzle_part
 from automation.run import Run
 from automation.utils.write_to_env import write_to_env
+from automation.fetch_session import fetch_session
 from pathlib import Path
 import json
 import atexit
@@ -75,6 +76,18 @@ def set(key: str, value: str, file: str):
     """Set an environment variable in the .{file} file."""
     write_to_env(key, value, Path(file))
     click.echo(f"Set {key}={value} in {file} file.")
+
+# Command to fetch the session cookie from the browser
+@cli.command()
+def session():
+    """Read the AoC session cookie from your browser and save it to .env."""
+    token = fetch_session()
+    if not token:
+        click.echo(click.style("No adventofcode.com session cookie found. Log in in your browser first.", fg="red"))
+        return
+
+    write_to_env("AOC_SESSION", token)
+    click.echo(click.style("Saved AOC_SESSION to .env", fg="green"))
 
 # Command to commit puzzle solution to git
 @cli.command()

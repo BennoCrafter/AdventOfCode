@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 import os
 import click
 from automation.utils.write_to_env import write_to_env
+from automation.fetch_session import fetch_session
 
 
 # Load environment variables
@@ -14,8 +15,8 @@ def fetch_input(year: int, day: int) -> str:
     global AOC_SESSION
     """Fetch the input for the given Advent of Code year and day."""
     if not AOC_SESSION:
-        click.echo(click.style("AOC_SESSION environment variable is not set!", fg="yellow"), err=True)
-        AOC_SESSION = click.prompt("Please enter your AOC_SESSION Token to fetch input file")
+        click.echo(click.style("AOC_SESSION environment variable is not set! Trying to read it from your browser..", fg="yellow"), err=True)
+        AOC_SESSION = fetch_session() or click.prompt("Please enter your AOC_SESSION Token to fetch input file")
         write_to_env("AOC_SESSION", str(AOC_SESSION).strip())
 
     url = f"https://adventofcode.com/{year}/day/{day}/input"
